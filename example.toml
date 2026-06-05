@@ -1,0 +1,26 @@
+host = "0.0.0.0"
+port = 443
+http_port = 80
+
+[tls]
+domain = "example.com"
+email = "admin@example.com"
+staging = false
+cache_dir = "./letsencrypt"
+
+[[static]]
+path = "/"
+root = "/var/www/public"
+index = ["index.html", "index.htm"]
+
+[[static]]
+path = "/assets"
+root = "/var/www/assets"
+
+[[proxy]]
+path = "/api"
+upstreams = ["http://127.0.0.1:3000", "http://127.0.0.1:3001"]
+balancer = "round-robin"
+health_path = "/health"
+health_interval = 30
+health_timeout = 5

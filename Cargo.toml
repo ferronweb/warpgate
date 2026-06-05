@@ -1,0 +1,29 @@
+[package]
+name = "warpgate"
+version = "0.1.0"
+edition = "2021"
+description = "A high-performance web server with automatic HTTPS, static file serving, and reverse proxy"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http-body-util = "0.1"
+bytes = "1"
+rustls = { version = "0.23", features = ["aws-lc-rs"] }
+rustls-pemfile = "2"
+tokio-rustls = "0.26"
+acme-lib = "0.9"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+mime_guess = "2"
+rcgen = "0.13"
+x509-parser = "0.16"
+hex = "0.4"
+rand = "0.8"
+time = "0.3"
